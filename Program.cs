@@ -44,7 +44,14 @@ namespace actividad_10__06
             }
             else
             {
+                Console.WriteLine("ID invalido");
             }
-           }
+            foreach (var item in estudiante)
+            {
+                Console.WriteLine("prodcuto Id: " + item.Key + "valor: " + item.Value);
+
+            }
+
+        }
     }
 }
