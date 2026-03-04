@@ -12,15 +12,18 @@ namespace actividad_10__06
         static void Main(string[] args)
         {
             Console.WriteLine("Cree un diccionario de estudiantes. Agregue 3 registros y luego elimine uno usando Remove.");
+            Dictionary<int, string>estudiante=new Dictionary<int, string>();
+            int Id;
+            string nombre;
             for (int i = 0; i < 3; i++)
             {
 
 
                 Console.WriteLine($"Ingrese  ID NO.{i + 1} de 3 productos");
-                int.TryParse(Console.ReadLine(), out clave);
-                if (producto.ContainsKey(clave))
+                int.TryParse(Console.ReadLine(), out Id);
+                if (estudiante.ContainsKey(Id))
                 {
-                    Console.WriteLine("valor ya ingresado ingrese otro");
+                    Console.WriteLine("nombre ya ingresado");
                     i--;
 
                 }
@@ -28,16 +31,20 @@ namespace actividad_10__06
                 {
                     Console.WriteLine("ingrese nombre:");
                     nombre = Console.ReadLine();
-                    producto.Add(clave, nombre);
+                    estudiante.Add(Id,nombre);
 
                 }
 
             }
-            foreach (var item in producto)
+            Console.WriteLine("ingrese ID de estudiante que desea elimar");
+            int.TryParse(Console.ReadLine(),out Id);
+            if (estudiante.ContainsKey(Id))
             {
-                Console.WriteLine("prodcuto Id: " + item.Key + "valor: " + item.Value);
-
+                estudiante.Remove(Id);
             }
-        }
+            else
+            {
+            }
+           }
     }
 }
