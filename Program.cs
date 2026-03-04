@@ -36,15 +36,22 @@ namespace actividad_10__06
                 }
 
             }
-            Console.WriteLine("ingrese ID de estudiante que desea elimar");
-            int.TryParse(Console.ReadLine(),out Id);
-            if (estudiante.ContainsKey(Id))
+            bool validar=false;
+            while (validar != true)
             {
-                estudiante.Remove(Id);
-            }
-            else
-            {
-                Console.WriteLine("ID invalido");
+
+
+                Console.WriteLine("ingrese ID de estudiante que desea elimar");
+                int.TryParse(Console.ReadLine(), out Id);
+                if (estudiante.ContainsKey(Id))
+                {
+                    estudiante.Remove(Id);
+                    validar = true;
+                }
+                else
+                {
+                    Console.WriteLine("ID invalido");
+                }
             }
             foreach (var item in estudiante)
             {
